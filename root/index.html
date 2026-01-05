@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Vulnerability Check</title>
+    <style>
+        body { background-color: #0d1117; color: #00ff00; font-family: 'Courier New', monospace; padding: 20px; }
+        .warning { color: red; font-weight: bold; }
+        .info { border: 1px solid #00ff00; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Kernel & System Analysis</h1>
+    <p class="warning">[!] Accessing System Context via Browser Sandbox...</p>
+    
+    <div id="results" class="info">
+        Scanning hardware components...
+    </div>
+
+    <script>
+        function getSystemInfo() {
+            let res = document.getElementById('results');
+            
+            // 1. Platform & Kernel Base Info
+            let info = "<b>OS Platform:</b> " + navigator.platform + "<br>";
+            info += "<b>User Agent:</b> " + navigator.userAgent + "<br>";
+            
+            // 2. Hardware Access (Kernel Cores)
+            info += "<b>Logical CPU Cores:</b> " + (navigator.hardwareConcurrency || "Blocked") + "<br>";
+            
+            // 3. GPU/Graphics (Hardware level access)
+            let canvas = document.createElement('canvas');
+            let gl = canvas.getContext('webgl');
+            let debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            let renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+            info += "<b>GPU Renderer:</b> " + renderer + "<br>";
+
+            // 4. Memory Info (Android Chrome only)
+            if (performance.memory) {
+                info += "<b>Allocated Memory:</b> " + Math.round(performance.memory.usedJSHeapSize / (1024*1024)) + " MB<br>";
+            }
+
+            res.innerHTML = info;
+        }
+
+        // වෙබ් පිටුව ඕපන් වුණු ගමන් රන් කරන්න
+        window.onload = getSystemInfo;
+    </script>
+</body>
+</html>
